@@ -1,0 +1,237 @@
+LAYOUT
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@yield('title', 'Nature World')</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f8f2;
+            color: #26382b;
+            line-height: 1.7;
+        }
+
+        nav {
+            background: #17452c;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        nav h2 {
+            color: #a8e6a3;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #a8e6a3;
+        }
+
+        .hero {
+            background:
+                linear-gradient(#0006, #0006),
+                url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80')
+                center/cover;
+            color: white;
+            text-align: center;
+            padding: 110px 20px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #0001;
+        }
+
+        .card h2 {
+            color: #24613a;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #287447;
+            color: white;
+            padding: 10px 22px;
+            margin-top: 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #17452c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+
+    @yield('styles')
+</head>
+
+<body>
+
+    <nav>
+        <h2>Nature World</h2>
+
+        <div>
+            <a href="{{ route('home') }}">Home</a>
+            <a href="{{ route('about') }}">About</a>
+        </div>
+    </nav>
+
+    @yield('content')
+
+    <footer>
+        <p>&copy; {{ date('Y') }} Nature World | Laravel Project</p>
+    </footer>
+
+    @yield('scripts')
+
+</body>
+</html>
+
+
+
+html2
+
+
+@extends('layouts.app')
+
+@section('title', 'About - Nature World')
+
+@section('content')
+
+    <section class="hero">
+        <h1>About Nature World</h1>
+        <p>Protecting nature for a greener tomorrow.</p>
+    </section>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Our Mission</h2>
+            <p>
+                Our mission is to spread awareness about
+                environmental protection and conservation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Our Vision</h2>
+            <p>
+                We want a cleaner, greener planet where
+                humans and nature live in harmony.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Save Nature</h2>
+            <p>
+                Plant trees, save water, reduce waste,
+                and protect our environment.
+            </p>
+
+            <a href="{{ route('home') }}" class="btn">
+                Back to Home
+            </a>
+        </div>
+
+    </div>
+
+@endsection
+
+html3
+
+
+@extends('layouts.app')
+
+@section('title', 'Home - Nature World')
+
+@section('content')
+
+    <section class="hero">
+        <h1>Welcome to Nature World</h1>
+        <p>Discover the beauty of forests, mountains and rivers.</p>
+
+        <a href="{{ route('about') }}" class="btn">
+            Learn More
+        </a>
+    </section>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>🌳 Beautiful Forests</h2>
+            <p>
+                Forests provide oxygen, protect wildlife,
+                and maintain ecological balance.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🏔️ Majestic Mountains</h2>
+            <p>
+                Mountains offer breathtaking views and
+                support a rich variety of plants and animals.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🌊 Clean Rivers</h2>
+            <p>
+                Rivers provide fresh water and support
+                people, plants and wildlife.
+            </p>
+        </div>
+
+    </div>
+
+@endsection
